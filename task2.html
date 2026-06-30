@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        .counter{
+            height: 60vh;
+            width: 40%;
+            background-color: pink;
+            border-radius: 10px;
+            transform: translate(73%,30%);
+        }
+        #start{
+            width: 100px;
+            height: 30px;
+            margin-left: 200px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+        .numbers{
+            display: flex;
+            margin-left: 20px;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter">
+        <button id="start">Start</button>
+        <div class="numbers"><h1>CountDown :</h1><h1 class="numbers2"></h1></div>
+    </div>
+    <script>
+        let start = document.querySelector("#start")
+        let countdown1=document.querySelector(".numbers2")
+
+        let a 
+        let count=50
+        start.addEventListener("click",()=>{
+            count=50 
+            // reset value by this
+           a=setInterval(()=>{
+            countdown1.innerHTML =count;
+              count--;
+              if(count==0){
+            clearInterval(a);
+            // count=null
+              }  
+           },600)
+          
+        })
+
+    </script>
+</body>
+</html>
